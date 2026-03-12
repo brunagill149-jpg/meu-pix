@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento Pix</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; max-width: 90%; }
+        #qrcode { margin: 20px 0; }
+        button { background: #32bcad; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; }
+        button:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h3>Escaneie o QR Code</h3>
+    <div id="qrcode"></div>
+    <p>Ou use o código abaixo:</p>
+    <button onclick="copyPix()">Clique para Copiar o Código</button>
+</div>
+
+<script>
+    // 1. Pega o código Pix da URL (ex: ?pix=000201...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const pixCode = urlParams.get('pix');
+
+    if (pixCode) {
+        // 2. Gera o QR Code
+        new QRCode(document.getElementById("qrcode"), {
+            text: pixCode,
+            width: 200,
+            height: 200
+        });
+    } else {
+        document.body.innerHTML = "<h1>Código Pix não encontrado na URL.</h1>";
+    }
+
+    // 3. Função de copiar
+    function copyPix() {
+        navigator.clipboard.writeText(pixCode);
+        alert("Código Pix copiado!");
+    }
+</script>
+
+</body>
+</html>
